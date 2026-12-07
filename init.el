@@ -5,9 +5,13 @@
 
 (load (locate-user-emacs-file "sanemacs/sanemacs.el") nil t)
 
-(load-theme 'tango-dark t)
+(load (locate-user-emacs-file "macos-theme.el") nil t)
+
+(set-face-attribute 'default nil :height 160)
 
 (cua-mode 1)
+(when (eq system-type 'darwin)
+  (load (locate-user-emacs-file "macos-clipboard.el") nil t))
 (fido-vertical-mode 1)
 (xterm-mouse-mode 1)
 (mouse-wheel-mode 1)
